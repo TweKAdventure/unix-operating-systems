@@ -26,7 +26,6 @@ IFS= read -r container_id < /proc/sys/kernel/random/uuid ||
 
 current=
 sequence=0
-# Keep the same lock file and descriptor for the whole run.
 exec 9>>"$data_dir/.lab2.lock"
 trap 'cleanup' 0
 trap 'exit 129' HUP
@@ -59,7 +58,6 @@ while :; do
 
     sleep 1 9>&- || fail 'sleep failed'
 
-    # Keep the name unavailable to other allocators until ownership is cleared.
     flock -x 9 || fail 'cannot acquire deletion lock'
     rm -f "$current" || fail "cannot remove $current"
     current=
