@@ -43,7 +43,6 @@ static int prepare_signals(sigset_t *wait_mask)
         return -1;
     }
 
-    /* pselect temporarily unblocks these signals, even if inherited blocked. */
     sigdelset(wait_mask, SIGHUP);
     sigdelset(wait_mask, SIGINT);
     sigdelset(wait_mask, SIGTERM);
@@ -166,7 +165,6 @@ static int serve(int listener, const sigset_t *wait_mask)
             break;
         }
 
-        /* Read only a client that was already in this iteration's fd_set. */
         if (client != -1 && FD_ISSET(client, &readable))
             read_client(&client);
         if (FD_ISSET(listener, &readable) && accept_client(listener, &client) == -1) {
