@@ -1,5 +1,3 @@
-"""Analyze text received through RabbitMQ and send the result back."""
-
 from collections import Counter
 import json
 import logging
