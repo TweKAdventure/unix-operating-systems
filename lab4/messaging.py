@@ -1,5 +1,3 @@
-"""AMQP settings shared by the API and workers."""
-
 import json
 import os
 
