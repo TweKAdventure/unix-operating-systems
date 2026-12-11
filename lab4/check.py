@@ -1,5 +1,3 @@
-"""Send concurrent requests and verify every configured worker serves traffic."""
-
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
