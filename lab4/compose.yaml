@@ -1,0 +1,48 @@
+name: lab4
+
+x-app: &app
+  restart: unless-stopped
+  depends_on:
+    broker:
+      condition: service_healthy
+  environment:
+    AMQP_URL: amqp://lab4:lab4-local@broker:5672/%2F
+
+services:
+  broker:
+    image: rabbitmq:4.2-management
+    hostname: broker
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: lab4
+      RABBITMQ_DEFAULT_PASS: lab4-local
+    volumes:
+      - broker-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 3s
+      timeout: 5s
+      start_period: 40s
+      retries: 20
+
+  api:
+    <<: *app
+    build:
+      context: .
+      target: api
+    ports:
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3).close()"]
+      interval: 3s
+      timeout: 5s
+      retries: 10
+
+  worker:
+    <<: *app
+    build:
+      context: .
+      target: worker
+
+volumes:
+  broker-data:
