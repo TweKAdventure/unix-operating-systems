@@ -1,5 +1,3 @@
-"""HTTP gateway for text-analysis requests."""
-
 import json
 from time import monotonic
 from uuid import uuid4
